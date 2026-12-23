@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ef">
+<meta name="description" content="Chinta Seri’s personal digital business card and interactive media portfolio. Open to internship opportunities.">
+<title>My Card | by chintaseri.</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="by chintaseri. | Digital Business Card">
+<meta property="og:description" content="Interactive Media Technology student at UniMAP. Digital business card, academic portfolio and internship availability.">
+<meta property="og:url" content="https://chintaaserii.github.io/by-chintaseri/">
+<meta property="og:image" content="https://chintaaserii.github.io/by-chintaseri/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="by chintaseri. personal digital business card branding">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<a class="wordmark" href="#card" aria-label="by chintaseri. home">by chintaseri<span>.</span></a>
+<span class="header-caption">PERSONAL DIGITAL BUSINESS CARD</span>
+</header>
+<main class="app">
+<section id="card" class="screen" aria-labelledby="card-title">
+  <article class="business-card">
+    <div class="portrait-panel">
+      <div class="portrait-frame">
+        <img src="profile.webp" alt="Portrait of Chinta Seri">
+      </div>
+    </div>
+    <div class="card-content">
+      <p class="eyebrow olive">INTERACTIVE MEDIA STUDENT</p>
+      <h1 id="card-title" tabindex="-1">Chinta Seri <span class="fullname">Binti Muhd Shaharin</span></h1>
+      <p class="role">Creative Enthusiast</p>
+      <p class="internship-status">Open to internship opportunities<br><span>July 2027 – July 2028 · 12 months</span></p>
+      <div class="fine-line"></div>
+      <p class="tagline">Creating with curiosity,<br>designing with purpose.</p>
+      <div class="contact-mini">
+        <a href="mailto:chintaseri04@yahoo.com"><span aria-hidden="true">✉</span> chintaseri04@yahoo.com</a>
+        <a href="tel:+601131802612"><span aria-hidden="true">☎</span> +60 11-3180 2612</a>
+      </div>
+      <button class="primary" data-save>Save contact <span aria-hidden="true" class="download-icon">↓</span></button>
+      <a class="secondary" href="#profile">View my profile</a>
+      <div class="card-utilities"><a href="chinta-seri-cv.pdf" download>Download CV</a><button id="share-card">Share card</button></div>
+    </div>
+  </article>
+  <p class="card-footer">Universiti Malaysia Perlis <span>·</span> Malaysia</p>
+</section>
+<section id="profile" class="screen" hidden aria-labelledby="profile-title">
+  <div class="intro"><p class="eyebrow">MY PROFILE</p><h1 id="profile-title" tabindex="-1">A little about me.</h1></div>
+  <article class="profile-paper">
+    <div class="profile-summary">
+      <img class="profile-avatar" src="profile.webp" alt="Chinta Seri">
+      <div><h2>Chinta Seri</h2><p>Interactive Media Student &amp; Creative Enthusiast</p></div>
+    </div>
+    <div class="profile-grid">
+      <section class="profile-block">
+        <h3>About me</h3>
+        <p>I’m Chinta Seri, an Interactive Media Technology student who enjoys creative digital design and meaningful visual experiences. I am motivated, responsible and eager to learn. I am currently seeking an internship in creative digital media from July 2027 to July 2028.</p>
+        <p id="more-bio" hidden>My part-time service and retail experience has helped me develop communication, teamwork, time management and problem-solving skills. I appreciate simplicity and thoughtful details in my creative work.</p>
+        <button class="text-button" id="read-more" aria-expanded="false" aria-controls="more-bio">Read more <span aria-hidden="true">+</span></button>
+      </section>
+      <section class="profile-block education">
+        <h3>Education</h3>
+        <p class="institution">Universiti Malaysia Perlis (UniMAP)</p>
+        <p>Bachelor of Interactive Media Technology</p><p class="project-type">2024 – Present</p>
+      </section>
+      <section class="profile-block"><h3>Interests</h3><ul class="tags"><li>Minimalist Design</li><li>Photography</li><li>Fashion &amp; Lifestyle</li><li>Digital Art</li><li>Visual Storytelling</li></ul></section>
+    </div>
+    <section class="profile-block career"><h3>Career interests</h3><p>Seeking internship opportunities in digital design, UI/UX, motion graphics and creative interactive experiences.</p></section>
+    <div class="profile-actions"><a class="primary profile-connect" href="#work">Explore my work</a><a class="secondary profile-connect" href="#cv">View skills &amp; languages</a></div>
+  </article>
+</section>
+<section id="work" class="screen" hidden aria-labelledby="work-title">
+  <div class="intro"><p class="eyebrow">MY WORK</p><h1 id="work-title" tabindex="-1">Creative explorations.</h1></div>
+  <div class="work-area">
+    <div class="filter-list" role="group" aria-label="Filter project categories">
+      <button data-filter="all" aria-pressed="true">All</button><button data-filter="web" aria-pressed="false">Web &amp; UI</button><button data-filter="3d" aria-pressed="false">3D &amp; VR</button><button data-filter="motion" aria-pressed="false">Motion Graphics</button><button data-filter="photography" aria-pressed="false">Photography</button>
+    </div>
+    <div class="work-grid">
+      <article class="work-card" data-category="web">
+        <button class="work-preview screenshot-preview phone-preview" data-project="uiux" aria-label="View Campus Bite project details">
+          <img src="projects/campus-home.webp" alt="Campus Bite home screen with food categories and popular dishes" loading="lazy">
+        </button>
+        <div class="work-meta"><span class="project-type">UI/UX Design · Group project</span><h2>Campus Bite</h2><p>An interactive campus food ordering app prototype designed in Figma. My role: team leader and UI designer.</p><div class="project-actions"><a class="project-external" href="https://www.figma.com/proto/W0T7BED46aPl55CltWf5Aj/Untitled?node-id=1-592&amp;p=f&amp;t=oiWIkIVxwO89XHwi-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View prototype</a><button class="text-button" data-project="uiux">Details</button></div></div>
+      </article>
+      <article class="work-card" data-category="web">
+        <button class="work-preview screenshot-preview" data-project="jiwa" aria-label="View Jiwa Langkawi project details">
+          <img src="projects/jiwa-about.webp" alt="Jiwa Langkawi About page design with a scenic cable car image" loading="lazy">
+        </button>
+        <div class="work-meta"><span class="project-type">Web Design &amp; Development · Group project · 2025</span><h2>Jiwa Langkawi</h2><p>A corporate tourism website showcasing Langkawi. My role: team leader and website developer.</p><div class="project-actions"><a class="project-external" href="https://sazlinnazira.github.io/assignment-group/index.html" target="_blank" rel="noopener noreferrer">Visit website</a><button class="text-button" data-project="jiwa">Details</button></div></div>
+      </article>
+      <article class="work-card" data-category="3d">
+        <button class="work-preview screenshot-preview" data-project="development" aria-label="View Frontier Escape project details">
+          <img src="projects/frontier-office.jpg" alt="Sheriff's Office in the Western frontier game environment" loading="lazy">
+        </button>
+        <div class="work-meta"><span class="project-type">3D &amp; VR Game Development · Group project</span><h2>Frontier Escape: Sheriff's Badge Quest</h2><p>A Western-themed VR escape room featuring exploration, badge collection and puzzles.</p><div class="project-actions"><a class="project-external" href="https://drive.google.com/drive/u/0/mobile/folders/14kpRXwhecn-Pwjke6DXSPDqTUDKwL6jx" target="_blank" rel="noopener noreferrer">View project files</a><button class="text-button" data-project="development">Details</button></div></div>
+      </article>
+      <article class="work-card" data-category="motion">
+        <button class="work-preview screenshot-preview" data-project="motion" aria-label="View like JENNIE kinetic typography video">
+          <img src="projects/motion-thumb.jpg" alt="A frame from the kinetic typography video" loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </button>
+        <div class="work-meta"><span class="project-type">Motion Graphics · Academic assignment</span><h2>like JENNIE — Kinetic Typography</h2><p>A lyric video featuring animated text, visual rhythm and music synchronization.</p><div class="project-actions"><button class="project-external" data-project="motion">Watch video &amp; details</button></div></div>
+      </article>
+      <article class="work-card" data-category="photography">
+        <button class="work-preview screenshot-preview" data-project="photography" aria-label="View photography portfolio gallery">
+          <img src="projects/photo-rain-fronds.webp" alt="Rain-Kissed Fronds, a close-up photograph of green leaves" loading="lazy">
+        </button>
+        <div class="work-meta"><span class="project-type">Photography · Individual assignment</span><h2>The Art of Composition</h2><p>39 photographs exploring 13 composition techniques, with a curated gallery of selected work.</p><button class="text-button" data-project="photography">View gallery</button></div>
+      </article>
+      <article class="work-card" data-category="web">
+        <button class="work-preview preview-card" data-project="business" aria-label="View by chintaseri project">
+          <div class="mini-card"><div class="mini-photo"><img src="profile.webp" alt=""></div><div class="mini-name"><small>by chintaseri.</small><strong>Chinta<br>Seri.</strong><i>Digital business card</i><span></span></div></div>
+        </button>
+        <div class="work-meta"><span class="project-type">Mobile Web Application · Current project</span><h2>by chintaseri.</h2><p>Personal branding and an interactive digital business card.</p><button class="text-button" data-project="business">View project</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="cv" class="screen" hidden aria-labelledby="cv-title">
+  <div class="intro"><p class="eyebrow">CURRICULUM VITAE</p><h1 id="cv-title" tabindex="-1">My experience.</h1></div>
+  <article class="resume-paper">
+    <div class="resume-header"><div><h2>Chinta Seri</h2><p>Interactive Media Technology Student</p></div><a class="primary resume-download" href="chinta-seri-cv.pdf" download>Download CV (PDF)</a></div>
+    <div class="resume-section"><h3>Education</h3><div class="timeline"><div class="timeline-item"><h4>Universiti Malaysia Perlis (UniMAP)</h4><p>Bachelor of Interactive Media Technology</p><span>2024 – Present</span></div><div class="timeline-item"><h4>Pre-university (STPM)</h4><p>SMK Bandar Baru Salak Tinggi</p><span>2022 – 2024</span></div><div class="timeline-item"><h4>Secondary School</h4><p>SMK Bandar Baru Salak Tinggi</p><span>2017 – 2021</span></div></div></div>
+    <div class="resume-section"><h3>Work experience</h3><div class="timeline">
+    <div class="timeline-item"><h4>Service Crew</h4><p>Vitality Boost Sdn. Bhd.</p><span>April 2024 – August 2025 · Part-time</span></div>
+    <div class="timeline-item"><h4>Sales Associate</h4><p>Merchant Nine Sdn. Bhd.</p><span>February 2025 – March 2025 · Part-time</span></div>
+    <div class="timeline-item"><h4>Service Crew</h4><p>Gigi Coffee</p><span>July – December 2022 · Part-time</span><br><span>September 2023 – January 2024 · Part-time</span></div>
+    </div></div>
+    <div class="resume-section"><h3>Academic experience</h3><div class="timeline"><div class="timeline-item"><h4>Jiwa Langkawi — Corporate Tourism Website</h4><p>Web Design and Development · 2025 · Team Leader &amp; Website Developer</p><p>Led the group and developed the informational website using HTML, CSS and JavaScript.</p><button type="button" class="text-button" data-project="jiwa">View project</button></div><div class="timeline-item"><h4>Photography — The Art of Composition</h4><p>Photography for Interactive Media · Individual assignment</p><p>Captured and analysed 39 photographs across 13 composition techniques.</p><button type="button" class="text-button" data-project="photography">View gallery</button></div><div class="timeline-item"><h4>Digital Business Card Application</h4><p>Mobile Application Development · Student project</p><p>Mobile-first interface, personal branding, navigation, contact download and interactive features.</p><button type="button" class="text-button" data-project="business">View project</button></div></div></div>
+    <div class="resume-section"><h3>Skills</h3><p>HTML, CSS, JavaScript, Python, photographic composition, basic graphic design (Adobe Illustrator), Figma, Adobe After Effects, kinetic typography, Microsoft Office Suite (Word, Excel, PowerPoint).</p><p>Group academic project tools: Blender, Unity and C#.</p><ul class="tags"><li>Communication</li><li>Leadership</li><li>Teamwork</li><li>Time Management</li><li>Problem Solving</li></ul></div>
+    <div class="resume-section"><h3>Languages</h3><ul class="language-list"><li><span>Malay</span><span>Native / Expert</span></li><li><span>English</span><span>Proficient</span></li><li><span>Chinese</span><span>Beginner</span></li></ul></div>
+    <div class="resume-section"><h3>Career interests</h3><p>Seeking internship opportunities in digital design, UI/UX, motion graphics and creative interactive experiences.</p><p>Availability: July 2027 – July 2028 (12 months).</p></div>
+
+  </article>
+</section>
+<section id="connect" class="screen" hidden aria-labelledby="connect-title">
+  <div class="intro"><p class="eyebrow">CONTACT</p><h1 id="connect-title" tabindex="-1">Let's connect.</h1></div>
+  <article class="connect-paper">
+    <p class="connect-intro">Good things begin with a hello.</p>
+    <p class="connect-description">Feel free to reach out for creative collaborations, opportunities or simply to connect.</p>
+    <div class="contact-row"><div class="contact-symbol" aria-hidden="true">✉</div><div class="contact-detail"><span>Email</span><a href="mailto:chintaseri04@yahoo.com">chintaseri04@yahoo.com</a></div><button class="small-button" id="copy-email">Copy</button></div>
+    <div class="contact-row"><div class="contact-symbol" aria-hidden="true">☎</div><div class="contact-detail"><span>Phone</span><a href="tel:+601131802612">+60 11-3180 2612</a></div><a class="small-button" href="tel:+601131802612">Call</a></div>
+    <div class="contact-row"><div class="contact-symbol instagram" aria-hidden="true">◎</div><div class="contact-detail"><span>Instagram</span><a href="https://www.instagram.com/chintaaserii/" target="_blank" rel="noopener noreferrer">@chintaaserii</a></div><a class="small-button" href="https://www.instagram.com/chintaaserii/" target="_blank" rel="noopener noreferrer">Visit</a></div>
+    <button class="primary" data-save>Save contact <span aria-hidden="true" class="download-icon">↓</span></button>
+    <a class="secondary" href="mailto:chintaseri04@yahoo.com">Send an email</a>
+    <div class="qr-panel"><img src="card-qr.png" alt="QR code linking to by chintaseri."><div><h3>Digital card QR</h3><p>Scan to open the business card and portfolio.</p><button class="text-button" id="copy-card-link">Copy card link</button></div></div>
+  </article>
+</section>
+</main>
+<nav class="navigation" aria-label="Main navigation">
+  <a href="#card" data-nav="card" aria-current="page"><span class="nav-icon card-icon" aria-hidden="true"></span>My Card</a>
+  <a href="#profile" data-nav="profile"><span class="nav-icon person-icon" aria-hidden="true"></span>My Profile</a>
+  <a href="#work" data-nav="work"><span class="nav-icon work-icon" aria-hidden="true"></span>My Work</a>
+  <a href="#cv" data-nav="cv"><span class="nav-icon cv-icon" aria-hidden="true"></span>CV</a>
+  <a href="#connect" data-nav="connect"><span class="nav-icon mail-icon" aria-hidden="true"></span>Connect</a>
+</nav>
+<dialog id="project-dialog" aria-labelledby="project-dialog-title">
+  <div class="dialog-top"><span class="eyebrow" id="project-dialog-type"></span><button class="dialog-close" aria-label="Close project" id="close-project">×</button></div>
+  <h2 id="project-dialog-title"></h2><p id="project-dialog-description"></p><div id="project-media" class="project-media" hidden></div><div class="dialog-detail"><h3>Design focus</h3><ul id="project-dialog-focus"></ul><h3>Tools / platform</h3><p id="project-dialog-medium"></p><section id="case-study" hidden><h3>Case study</h3><dl id="case-study-list"></dl></section></div><a id="project-dialog-link" href="#card" class="primary" hidden>Open digital card</a>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
