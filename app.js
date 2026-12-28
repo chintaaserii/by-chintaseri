@@ -1,5 +1,5 @@
 "use strict";
-const screens = ["card", "profile", "work", "cv", "connect"];
+const screens = ["card", "profile", "work", "cv", "connect", "guestbook"];
 const navLinks = document.querySelectorAll("[data-nav]");
 const toast = document.getElementById("toast");
 let timer;
@@ -11,7 +11,7 @@ function notify(message) {
 }
 const screenTitles = {
   card: "My Card", profile: "My Profile", work: "My Work",
-  cv: "CV", connect: "Connect"
+  cv: "CV", connect: "Connect", guestbook: "Guestbook"
 };
 function navigate(moveFocus = false) {
   const requested = location.hash.slice(1);
@@ -90,7 +90,7 @@ function downloadContact() {
 }
 document.querySelectorAll("[data-save]").forEach(btn => btn.addEventListener("click", downloadContact));
 
-const CARD_URL = "https://chintaaserii.github.io/by-chintaseri/";
+const CARD_URL = "https://by-chintaseri.shiningsycamore8.chatgpt.site";
 async function copyLink() {
   try {
     await navigator.clipboard.writeText(CARD_URL);
@@ -138,7 +138,7 @@ const projects = {
     ],
     caseStudy: [
       ["Problem", "Students need a convenient way to discover campus food and navigate the ordering experience."],
-      ["My contribution", "Led the group and contributed ideas, interface design and the low-fidelity prototype."],
+      ["My contribution", "Contributed ideas, interface design and the low-fidelity prototype."],
       ["Tools", "Figma."],
       ["Process", "The group developed a mobile food-ordering concept, created the visual identity and designed interactive screens for browsing and ordering."],
       ["Result", "A clickable prototype featuring food discovery, categories, recent orders and mobile navigation."],
@@ -427,3 +427,186 @@ document.querySelectorAll("[data-project]").forEach(button => button.addEventLis
 document.getElementById("close-project").addEventListener("click", closeProject);
 projectDialog.addEventListener("click", event => { if (event.target === projectDialog) closeProject(); });
 projectLink.addEventListener("click", closeProject);
+
+
+// Guestbook CRUD — local demo storage for the mobile app assignment.
+// For messages shared between different visitors/devices, connect a backend database.
+const GUESTBOOK_KEY = "byChintaseriGuestbook_v1";
+const guestbookForm = document.getElementById("guestbook-form");
+const guestName = document.getElementById("guest-name");
+const guestMessage = document.getElementById("guest-message");
+const guestList = document.getElementById("guestbook-list");
+const guestCount = document.getElementById("guestbook-count");
+const guestStatus = document.getElementById("guestbook-status");
+const guestSubmit = document.getElementById("guest-submit");
+const guestCancel = document.getElementById("guest-cancel");
+let editingGuestId = null;
+
+function getGuestMessages() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+function saveGuestMessages(messages) {
+  try {
+    localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(messages));
+    return true;
+  } catch {
+    guestStatus.textContent = "Unable to save messages on this device.";
+    return false;
+  }
+}
+function renderGuestMessages() {
+  const messages = getGuestMessages();
+  guestList.replaceChildren();
+  guestCount.textContent = `${messages.length} ${messages.length === 1 ? "message" : "messages"}`;
+  if (!messages.length) {
+    const empty = document.createElement("p");
+    empty.className = "guestbook-empty";
+    empty.textContent = "No messages yet. Be the first to leave one!";
+    guestList.append(empty);
+    return;
+  }
+  messages.slice().reverse().forEach(message => {
+    const item = document.createElement("article");
+    item.className = "guest-message-card";
+    const heading = document.createElement("div");
+    heading.className = "guest-message-heading";
+    const name = document.createElement("h3");
+    name.textContent = message.name;
+    const date = document.createElement("time");
+    date.textContent = new Date(message.updatedAt || message.createdAt).toLocaleDateString(undefined, {day:"numeric",month:"short",year:"numeric"});
+    heading.append(name, date);
+    const body = document.createElement("p");
+    body.textContent = message.message;
+    const actions = document.createElement("div");
+    actions.className = "guest-message-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "text-button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startGuestEdit(message.id));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "text-button guest-delete";
+    remove.textContent = "Delete";
+        remove.addEventListener("click", () => askDeleteGuest(message.id));
+    actions.append(edit, remove);
+    item.append(heading, body, actions);
+        guestList.append(makeSwipeable(item, message.id));
+  });
+}
+// Swipe left to delete, with a confirmation popup.
+const deleteDialog = document.getElementById("deleteDialog");
+let pendingDeleteId = null;
+
+function askDeleteGuest(id) {
+  pendingDeleteId = id;
+  deleteDialog.showModal();
+}
+
+function makeSwipeable(content, id) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "guestbook-item";
+  const swipeButton = document.createElement("button");
+  swipeButton.type = "button";
+  swipeButton.className = "swipe-delete";
+  swipeButton.textContent = "Delete";
+  swipeButton.tabIndex = -1;
+  swipeButton.addEventListener("click", () => askDeleteGuest(id));
+  content.classList.add("guestbook-content");
+  wrapper.append(swipeButton, content);
+
+  let startX = 0, offset = 0, position = 0, dragging = false;
+  const moveTo = x => { content.style.transform = `translateX(${x}px)`; };
+
+  content.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    dragging = true;
+    startX = event.clientX;
+    position = offset;
+    content.style.transition = "none";
+    content.setPointerCapture(event.pointerId);
+  });
+  content.addEventListener("pointermove", event => {
+    if (!dragging) return;
+    position = Math.min(0, Math.max(offset + event.clientX - startX, -85));
+    moveTo(position);
+  });
+  const finish = () => {
+    if (!dragging) return;
+    dragging = false;
+    offset = position < -40 ? -85 : 0;
+    content.style.transition = "";
+    moveTo(offset);
+  };
+  content.addEventListener("pointerup", finish);
+  content.addEventListener("pointercancel", finish);
+  return wrapper;
+}
+
+document.getElementById("cancelDelete").addEventListener("click", () => deleteDialog.close());
+document.getElementById("confirmDelete").addEventListener("click", () => {
+  if (pendingDeleteId !== null) deleteGuestMessage(pendingDeleteId);
+  deleteDialog.close();
+});
+deleteDialog.addEventListener("close", () => { pendingDeleteId = null; });
+function resetGuestForm() {
+  editingGuestId = null;
+  guestbookForm.reset();
+  guestSubmit.textContent = "Post message";
+  guestCancel.hidden = true;
+}
+function startGuestEdit(id) {
+  const message = getGuestMessages().find(item => item.id === id);
+  if (!message) return;
+  editingGuestId = id;
+  guestName.value = message.name;
+  guestMessage.value = message.message;
+  guestSubmit.textContent = "Save changes";
+  guestCancel.hidden = false;
+  guestStatus.textContent = "Editing your selected message.";
+  guestName.focus();
+}
+function deleteGuestMessage(id) {
+  const remaining = getGuestMessages().filter(item => item.id !== id);
+  if (!saveGuestMessages(remaining)) return;
+  if (editingGuestId === id) resetGuestForm();
+  guestStatus.textContent = "Message deleted.";
+  renderGuestMessages();
+}
+guestbookForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = guestName.value.trim();
+  const message = guestMessage.value.trim();
+  if (!name || !message) {
+    guestStatus.textContent = "Please enter your name and message.";
+    return;
+  }
+  const messages = getGuestMessages();
+  const now = new Date().toISOString();
+  if (editingGuestId) {
+    const index = messages.findIndex(item => item.id === editingGuestId);
+    if (index < 0) {
+      guestStatus.textContent = "That message could not be found. Please post it again.";
+      resetGuestForm();
+      return;
+    }
+    messages[index] = {...messages[index], name, message, updatedAt: now};
+  } else {
+    messages.push({id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2), name, message, createdAt: now});
+  }
+  if (saveGuestMessages(messages)) {
+    guestStatus.textContent = editingGuestId ? "Your message has been updated." : "Your message has been posted.";
+    resetGuestForm();
+    renderGuestMessages();
+  }
+});
+guestCancel.addEventListener("click", () => {
+  resetGuestForm();
+  guestStatus.textContent = "Edit cancelled.";
+});
+renderGuestMessages();
