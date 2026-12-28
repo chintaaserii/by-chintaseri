@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
 <meta name="description" content="Chinta Seri’s personal digital business card and interactive media portfolio. Open to internship opportunities.">
 <title>My Card | by chintaseri.</title>
@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="by chintaseri. | Digital Business Card">
 <meta property="og:description" content="Interactive Media Technology student at UniMAP. Digital business card, academic portfolio and internship availability.">
-<meta property="og:url" content="https://chintaaserii.github.io/by-chintaseri/">
-<meta property="og:image" content="https://chintaaserii.github.io/by-chintaseri/share-preview.png">
+<meta property="og:url" content="https://by-chintaseri.shiningsycamore8.chatgpt.site/">
+<meta property="og:image" content="https://by-chintaseri.shiningsycamore8.chatgpt.site/share-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="by chintaseri. personal digital business card branding">
@@ -86,7 +86,7 @@
         <button class="work-preview screenshot-preview phone-preview" data-project="uiux" aria-label="View Campus Bite project details">
           <img src="projects/campus-home.webp" alt="Campus Bite home screen with food categories and popular dishes" loading="lazy">
         </button>
-        <div class="work-meta"><span class="project-type">UI/UX Design · Group project</span><h2>Campus Bite</h2><p>An interactive campus food ordering app prototype designed in Figma. My role: team leader and UI designer.</p><div class="project-actions"><a class="project-external" href="https://www.figma.com/proto/W0T7BED46aPl55CltWf5Aj/Untitled?node-id=1-592&amp;p=f&amp;t=oiWIkIVxwO89XHwi-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View prototype</a><button class="text-button" data-project="uiux">Details</button></div></div>
+        <div class="work-meta"><span class="project-type">UI/UX Design · Group project</span><h2>Campus Bite</h2><p>An interactive campus food ordering app prototype designed in Figma.</p><div class="project-actions"><a class="project-external" href="https://www.figma.com/proto/W0T7BED46aPl55CltWf5Aj/Untitled?node-id=1-592&amp;p=f&amp;t=oiWIkIVxwO89XHwi-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View prototype</a><button class="text-button" data-project="uiux">Details</button></div></div>
       </article>
       <article class="work-card" data-category="web">
         <button class="work-preview screenshot-preview" data-project="jiwa" aria-label="View Jiwa Langkawi project details">
@@ -152,6 +152,24 @@
     <div class="qr-panel"><img src="card-qr.png" alt="QR code linking to by chintaseri."><div><h3>Digital card QR</h3><p>Scan to open the business card and portfolio.</p><button class="text-button" id="copy-card-link">Copy card link</button></div></div>
   </article>
 </section>
+<section id="guestbook" class="screen" hidden aria-labelledby="guestbook-title">
+  <div class="intro"><p class="eyebrow">VISITOR INTERACTION</p><h1 id="guestbook-title" tabindex="-1">Guestbook.</h1></div>
+  <article class="guestbook-paper">
+    <p class="guestbook-intro">Leave a little note.</p>
+    <p class="guestbook-description">Thank you for visiting my digital business card. Feel free to leave a message below.</p>
+    <form id="guestbook-form" class="guestbook-form">
+      <label for="guest-name">Your name</label>
+      <input id="guest-name" name="name" type="text" maxlength="40" placeholder="Enter your name" required>
+      <label for="guest-message">Your message</label>
+      <textarea id="guest-message" name="message" rows="4" maxlength="300" placeholder="Write a message..." required></textarea>
+      <div class="guestbook-form-actions"><button class="primary" id="guest-submit" type="submit">Post message</button><button class="small-button" id="guest-cancel" type="button" hidden>Cancel edit</button></div>
+      <p class="guestbook-hint" id="guestbook-status" role="status" aria-live="polite">Messages are saved on this device for this demo.</p>
+    </form>
+    <div class="guestbook-list-heading"><h2>Visitor messages</h2><span id="guestbook-count">0 messages</span></div>
+    <p class="guestbook-hint swipe-hint">← Swipe a message left to delete</p>
+    <div id="guestbook-list" class="guestbook-list" aria-live="polite"><p class="guestbook-empty">No messages yet. Be the first to leave one!</p></div>
+  </article>
+</section>
 </main>
 <nav class="navigation" aria-label="Main navigation">
   <a href="#card" data-nav="card" aria-current="page"><span class="nav-icon card-icon" aria-hidden="true"></span>My Card</a>
@@ -159,7 +177,17 @@
   <a href="#work" data-nav="work"><span class="nav-icon work-icon" aria-hidden="true"></span>My Work</a>
   <a href="#cv" data-nav="cv"><span class="nav-icon cv-icon" aria-hidden="true"></span>CV</a>
   <a href="#connect" data-nav="connect"><span class="nav-icon mail-icon" aria-hidden="true"></span>Connect</a>
+  <a href="#guestbook" data-nav="guestbook"><span class="nav-icon guestbook-icon" aria-hidden="true"></span>Guestbook</a>
 </nav>
+<dialog id="deleteDialog" class="delete-dialog" aria-labelledby="delete-title">
+  <div class="delete-icon" aria-hidden="true">!</div>
+  <h3 id="delete-title">Delete Message?</h3>
+  <p>Are you sure you want to delete this message?</p>
+  <div class="delete-actions">
+    <button id="cancelDelete" type="button">Cancel</button>
+    <button id="confirmDelete" type="button">Delete</button>
+  </div>
+</dialog>
 <dialog id="project-dialog" aria-labelledby="project-dialog-title">
   <div class="dialog-top"><span class="eyebrow" id="project-dialog-type"></span><button class="dialog-close" aria-label="Close project" id="close-project">×</button></div>
   <h2 id="project-dialog-title"></h2><p id="project-dialog-description"></p><div id="project-media" class="project-media" hidden></div><div class="dialog-detail"><h3>Design focus</h3><ul id="project-dialog-focus"></ul><h3>Tools / platform</h3><p id="project-dialog-medium"></p><section id="case-study" hidden><h3>Case study</h3><dl id="case-study-list"></dl></section></div><a id="project-dialog-link" href="#card" class="primary" hidden>Open digital card</a>
